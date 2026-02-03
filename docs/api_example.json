@@ -1,0 +1,81 @@
+{
+  "baseline_request": {
+    "user_id": "user-123",
+    "texts": [
+      "The system integrates multiple signals into a coherent analytical framework.",
+      "The approach emphasizes contextual reasoning and structured evaluation.",
+      "The methodology balances observations with conceptual models."
+    ]
+  },
+  "baseline_response": {
+    "user_id": "user-123",
+    "mean": {
+      "lexical_diversity": 0.62,
+      "syntactic_depth": 2.4,
+      "sentence_variance": 1.1,
+      "semantic_richness": 0.03,
+      "abstraction_ratio": 0.45,
+      "lexical_sophistication": 0.09
+    },
+    "std": {
+      "lexical_diversity": 0.05,
+      "syntactic_depth": 0.2,
+      "sentence_variance": 0.3,
+      "semantic_richness": 0.01,
+      "abstraction_ratio": 0.08,
+      "lexical_sophistication": 0.03
+    },
+    "samples": 3
+  },
+  "analyze_request": {
+    "user_id": "user-123",
+    "text": "The system uses a few signals and puts them together."
+  },
+  "analyze_response": {
+    "cci": {
+      "score": 41.2,
+      "contributions": {
+        "lexical_diversity": 0.12,
+        "syntactic_depth": 0.18,
+        "sentence_variance": 0.08,
+        "semantic_richness": 0.17,
+        "abstraction_ratio": 0.1,
+        "lexical_sophistication": 0.06
+      }
+    },
+    "drift": {
+      "deltas": {
+        "lexical_diversity": -0.8,
+        "syntactic_depth": -0.7,
+        "sentence_variance": -0.4,
+        "semantic_richness": -0.6,
+        "abstraction_ratio": -0.5,
+        "lexical_sophistication": -0.6
+      },
+      "smoothed": {
+        "lexical_diversity": -0.5,
+        "syntactic_depth": -0.5,
+        "sentence_variance": -0.3,
+        "semantic_richness": -0.4,
+        "abstraction_ratio": -0.3,
+        "lexical_sophistication": -0.4
+      },
+      "degraded": {
+        "lexical_diversity": true,
+        "syntactic_depth": true,
+        "sentence_variance": false,
+        "semantic_richness": true,
+        "abstraction_ratio": false,
+        "lexical_sophistication": true
+      },
+      "sustained": true
+    },
+    "explanation": {
+      "degraded_features": [
+        { "feature": "syntactic_depth", "delta": -0.7 },
+        { "feature": "lexical_diversity", "delta": -0.8 }
+      ],
+      "narrative": "Recent language samples show a sustained shift toward simpler structure relative to prior writing. Key change: syntactic depth (sentence structure has become shallower)."
+    }
+  }
+}
